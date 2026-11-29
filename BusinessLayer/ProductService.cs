@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
-using DataAccessLayer.Models;
+using TechShop.Domain.Entities;
+using TechShop.Domain.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Models;
 using System;
@@ -7,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TechShop.Domain.Services;
 
 namespace BusinessLayer
 {
@@ -23,21 +25,26 @@ namespace BusinessLayer
 
         public void AddLaptop(LaptopModel laptopModel)
         {
-            if (string.IsNullOrWhiteSpace(laptopModel.Name))
-            {
-                throw new ArgumentException("The product name cannot be left blank.");
-            }
+            ProductPolicy.EnsureValidName(laptopModel.Name);
+            
+            var entity = _mapper.Map<Laptop>(laptopModel);
+            
+            entity.LastModifiedDate = DateTime.Now;
+            
+            // if (string.IsNullOrWhiteSpace(laptopModel.Name))
+            // {
+            //     throw new ArgumentException("The product name cannot be left blank.");
+            // }
 
             // Map LaptopModel to Laptop entity
-            var config = new MapperConfiguration(cfg =>
-            {
-                cfg.CreateMap<LaptopModel, Laptop>();
-            });
-
-            IMapper mapper = new Mapper(config);
-            var entity = mapper.Map<Laptop>(laptopModel);
-
-            entity.LastModifiedDate = DateTime.Now;
+            // var config = new MapperConfiguration(cfg =>
+            // {
+            //     cfg.CreateMap<LaptopModel, Laptop>();
+            // });
+            //
+            // IMapper mapper = new Mapper(config);
+            // var entity = mapper.Map<Laptop>(laptopModel);
+            //
 
             UnitOfWork.ProductRepository.Add(entity);
             UnitOfWork.Save();
@@ -45,10 +52,7 @@ namespace BusinessLayer
 
         public void AddDesktop(DesktopModel desktopModel)
         {
-            if (string.IsNullOrWhiteSpace(desktopModel.Name))
-            {
-                throw new ArgumentException("The product name cannot be left blank.");
-            }
+            ProductPolicy.EnsureValidName(desktopModel.Name);
 
             var entity = _mapper.Map<Desktop>(desktopModel);
 
@@ -82,8 +86,7 @@ namespace BusinessLayer
 
         public void UpdateProduct(ProductModel productModel)
         {
-            if (string.IsNullOrWhiteSpace(productModel.Name))
-                throw new ArgumentException("Product name cannot be empty");
+            ProductPolicy.EnsureValidName(productModel.Name);
 
             // 从数据库加载实体，确保是 EF Core 跟踪的对象
             // Load the entity from database. Concept: Tracked Entity

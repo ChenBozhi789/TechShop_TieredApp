@@ -1,6 +1,7 @@
 ﻿using System.Collections;
-
-namespace DataAccessLayer.Models
+using TechShop.Domain.Entities; 
+    
+namespace TechShop.Domain.Repositories
 {
     public interface IOrderRepository
     {

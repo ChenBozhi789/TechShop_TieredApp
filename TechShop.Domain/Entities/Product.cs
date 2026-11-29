@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TechShop.Domain.Exceptions;
 
-namespace DataAccessLayer.Models
+namespace TechShop.Domain.Entities
 
 {
     public abstract class Product
@@ -26,6 +27,17 @@ namespace DataAccessLayer.Models
 
         public Brand? Brand { get; set; } // ?
         public ICollection<Order>? Orders { get; set; } // Navigation property
+
+        public void ReduceStock(int quantity)
+        {
+            if (quantity <= 0)
+                throw new DomainException("Quantity must be at least 1.");
+            
+            if (StockQuantity < quantity) 
+                throw new DomainException("Not enough stock available.");
+            
+            StockQuantity -= quantity;
+        }
     }
 
 }

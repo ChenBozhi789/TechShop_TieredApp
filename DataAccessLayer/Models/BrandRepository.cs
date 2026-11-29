@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TechShop.Domain.Entities;
+using TechShop.Domain.Repositories;
 
 namespace DataAccessLayer.Models
 {

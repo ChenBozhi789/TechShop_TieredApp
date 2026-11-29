@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
-using DataAccessLayer.Models;
+using TechShop.Domain.Entities;
+using TechShop.Domain.Repositories;
+using TechShop.Domain.Services;
 using Models;
 using System;
 using System.Collections.Generic;
@@ -34,10 +36,7 @@ namespace BusinessLayer
 
         public void Add(BrandModel brandModel)
         {
-            if (string.IsNullOrWhiteSpace(brandModel.Name))
-            {
-                throw new ArgumentException("The brand name cannot be empty");
-            }
+            BrandPolicy.EnsureValidName(brandModel.Name);
 
             var brandEntity = _mapper.Map<Brand>(brandModel);
 

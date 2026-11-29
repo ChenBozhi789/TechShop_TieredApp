@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TechShop.Domain.Repositories;
 
 namespace DataAccessLayer.Models
 {
@@ -24,6 +25,7 @@ namespace DataAccessLayer.Models
         }
 
         // Need to understand
+        // Lazy creation: a repository is only created the first time someone asks for it
         public IProductRepository ProductRepository
         {
             get

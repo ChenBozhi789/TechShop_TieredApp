@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TechShop.Domain.Entities;
+using TechShop.Domain.Repositories;
 
 namespace DataAccessLayer.Models
 {
@@ -15,7 +17,7 @@ namespace DataAccessLayer.Models
 
         }
 
-        // It is not a method, is a attribute
+        // It is not a method, is an attribute
         protected virtual IQueryable<Product> All
         {
             // Context.Set<Product>() 的意思是：从数据库中找到 Product 这一张表
@@ -40,7 +42,7 @@ namespace DataAccessLayer.Models
 
         public List<Product> GetAll()
         {
-            // Quary all product table and return list
+            // Query all product table and return list
             return Context.Set<Product>().ToList();
         }
 

@@ -1,11 +1,11 @@
 ﻿using AutoMapper;
-using DataAccessLayer.Models;
 using Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TechShop.Domain.Entities;
 
 namespace BusinessLayer
 {

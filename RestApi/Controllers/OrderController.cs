@@ -1,5 +1,4 @@
 ﻿using BusinessLayer;
-using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Models;
@@ -26,9 +25,11 @@ namespace RestApi.Controllers
                 return BadRequest("Customer name is required.");
             }
 
-            var entity = _orderService.Add(model);
+            // var entity = _orderService.Add(model);
+            var orderId = _orderService.Add(model);
 
-            return Ok(entity.OrderID);
+            // return Ok(entity.orderId);
+            return Ok(orderId);
         }
     }
 }

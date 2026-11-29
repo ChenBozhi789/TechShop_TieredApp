@@ -2,7 +2,6 @@
 using BusinessLayer;
 using Models;
 using AutoMapper;
-using DataAccessLayer.Models;
 
 namespace RestApi.Controllers
 {    

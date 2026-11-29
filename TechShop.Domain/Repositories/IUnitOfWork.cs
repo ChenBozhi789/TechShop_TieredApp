@@ -1,4 +1,5 @@
-﻿namespace DataAccessLayer.Models
+﻿// namespace DataAccessLayer.Models
+namespace TechShop.Domain.Repositories
 {
     public interface IUnitOfWork
     {

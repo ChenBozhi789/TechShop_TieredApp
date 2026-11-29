@@ -1,4 +1,4 @@
-﻿using DataAccessLayer.Models;
+﻿using TechShop.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -10,25 +10,27 @@ namespace DataAccessLayer
 {
     public partial class ModelContext : DbContext
     {
+        // Constructor
         public ModelContext() 
         {
 
         }
-
-        // Need to understnad
-        // Constructor
+        
+        // Constructor for receiving parameters
+        // Would pass db configuration to father class DbContext
         public ModelContext(DbContextOptions<ModelContext> options): base(options)
         {
 
         }
 
-        // Mapping C# business entities to database domain classes
+        // Mapping C# business entities to database domain classes / Create table in database
         public DbSet<Brand> Brands { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<Product> Products { get; set; }
         public DbSet<Laptop> Laptops { get; set; }
         public DbSet<Desktop> Desktops { get; set; }
         
+        // Configure the relationship between entities
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             // 继承映射（TPH）
@@ -37,13 +39,13 @@ namespace DataAccessLayer
                 .HasValue<Laptop>("Laptop")
                 .HasValue<Desktop>("Desktop");
 
-            // Brand - Product 一对多
+            // Brand - Product one to many
             modelBuilder.Entity<Product>()
                 .HasOne(p => p.Brand)
                 .WithMany(b => b.Products)
                 .HasForeignKey(p => p.BrandID);
 
-            // Product - Order 一对多
+            // Product - Order one to many
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.OrderedProduct)
                 .WithMany(p => p.Orders)

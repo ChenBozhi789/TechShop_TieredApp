@@ -22,4 +22,8 @@
     </PackageReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\TechShop.Domain\TechShop.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

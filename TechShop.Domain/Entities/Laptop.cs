@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DataAccessLayer.Models
+namespace TechShop.Domain.Entities
 {
     public class Laptop : Product
     {

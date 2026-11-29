@@ -13,6 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
     <ProjectReference Include="..\Models\Models.csproj" />
+    <ProjectReference Include="..\TechShop.Domain\TechShop.Domain.csproj" />
   </ItemGroup>
 
 </Project>

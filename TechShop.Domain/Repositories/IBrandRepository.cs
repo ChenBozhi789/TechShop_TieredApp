@@ -1,6 +1,8 @@
 ﻿using System.Collections;
+using TechShop.Domain.Entities;
 
-namespace DataAccessLayer.Models
+// namespace DataAccessLayer.Models
+namespace TechShop.Domain.Repositories
 {
     public interface IBrandRepository
     {

@@ -1,4 +1,5 @@
 ﻿using DataAccessLayer.Models;
+using TechShop.Domain.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System;

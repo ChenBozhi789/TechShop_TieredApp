@@ -1,10 +1,10 @@
-﻿using DataAccessLayer.Models;
-using Models;
+﻿using Models;
 
 namespace BusinessLayer
 {
     public interface IOrderService
     {
-        Order Add(OrderModel orderModel);
+        // Order Add(OrderModel orderModel);
+        int Add(OrderModel orderModel);
     }
 }
