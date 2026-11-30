@@ -1,26 +1,46 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using TechShop.Domain.Exceptions;
+using TechShop.Domain.ValueObjects;
 
 namespace TechShop.Domain.Entities
 {
+    // Aggregate root. Its state can only be set through Create, so the
+    // amount, status and time stamp are always decided by the domain,
+    // never by the caller.
     public class Order
     {
-        public int OrderID { get; set; }
-        public int ProductID { get; set; }
-        public int Quantity { get; set; }
-        public decimal Amount { get; set; }
+        public const string PendingStatus = "Pending";
 
-        public string CustomerName { get; set; } = string.Empty;
-        public string Email { get; set; } = string.Empty;
-        public string Number { get; set; } = string.Empty;
-        public string OrderStatus { get; set; } = "Pending";
+        public int OrderID { get; private set; }
+        public int ProductID { get; private set; }
+        public int Quantity { get; private set; }
+        public decimal Amount { get; private set; }
 
-        public DateTime TimeStamp { get; set; } = DateTime.Now;
+        public CustomerContact Customer { get; private set; } = null!;
 
-        public Product? OrderedProduct { get; set; }
+        public string OrderStatus { get; private set; } = PendingStatus;
+        public DateTime TimeStamp { get; private set; }
+
+        public Product? OrderedProduct { get; private set; }
+
+        // Used by EF Core when loading orders.
+        private Order() { }
+
+        // Internal: outside the Domain, orders are placed through
+        // OrderPlacement, which also reduces the product's stock.
+        internal static Order Create(Product product, int quantity, CustomerContact customer)
+        {
+            if (quantity <= 0)
+                throw new DomainException("Quantity must be at least 1.");
+
+            return new Order
+            {
+                ProductID = product.ProductID,
+                Quantity = quantity,
+                Amount = product.Price * quantity,
+                Customer = customer,
+                OrderStatus = PendingStatus,
+                TimeStamp = DateTime.Now
+            };
+        }
     }
-
 }

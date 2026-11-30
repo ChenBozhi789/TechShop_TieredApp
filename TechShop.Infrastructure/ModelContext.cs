@@ -80,9 +80,14 @@ namespace TechShop.Infrastructure
             {
                 entity.Property(o => o.Quantity).IsRequired();
                 entity.Property(o => o.Amount).HasColumnType("decimal(10,2)");
-                entity.Property(o => o.CustomerName).HasMaxLength(100);
-                entity.Property(o => o.Email).HasMaxLength(255);
-                entity.Property(o => o.Number);
+                // CustomerContact value object, stored in the existing columns
+                // (EF Core complex type: no extra table, no schema change).
+                entity.ComplexProperty(o => o.Customer, customer =>
+                {
+                    customer.Property(c => c.Name).HasColumnName("CustomerName").HasMaxLength(100);
+                    customer.Property(c => c.Email).HasColumnName("Email").HasMaxLength(255);
+                    customer.Property(c => c.Phone).HasColumnName("Number");
+                });
                 entity.Property(o => o.OrderStatus).HasMaxLength(20);
                 entity.Property(o => o.TimeStamp).HasColumnType("datetime");
             });

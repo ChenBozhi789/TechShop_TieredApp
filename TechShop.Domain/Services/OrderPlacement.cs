@@ -1,16 +1,16 @@
 using TechShop.Domain.Entities;
-using TechShop.Domain.Exceptions;
+using TechShop.Domain.ValueObjects;
 
 namespace TechShop.Domain.Services;
 
+// Domain service: placing an order changes two aggregates (a new Order and
+// the Product's stock), so the rule lives here rather than in either one.
 public static class OrderPlacement
 {
-    // Applies the ordering rules and changes the product's stock.
-    public static void Place(Order order, Product product)
+    public static Order Place(Product product, int quantity, CustomerContact customer)
     {
-        if (string.IsNullOrWhiteSpace(order.CustomerName))
-            throw new DomainException("The customer name cannot be left blank.");
-
-        product.ReduceStock(order.Quantity);
+        var order = Order.Create(product, quantity, customer);
+        product.ReduceStock(quantity);
+        return order;
     }
 }

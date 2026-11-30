@@ -19,18 +19,25 @@ namespace TechShop.Application
             CreateMap<BrandModel, Brand>()
                 .ForMember(dest => dest.Products, opt => opt.Ignore());
 
+            // Orders are never created through a product DTO; only OrderPlacement creates them.
             CreateMap<Product, ProductModel>();
-            CreateMap<ProductModel, Product>();
+            CreateMap<ProductModel, Product>()
+                .ForMember(dest => dest.Orders, opt => opt.Ignore());
 
             CreateMap<Laptop, LaptopModel>()
                 .ForMember(dest => dest.Orders, opt => opt.Ignore());
-            CreateMap<LaptopModel, Laptop>();
+            CreateMap<LaptopModel, Laptop>()
+                .ForMember(dest => dest.Orders, opt => opt.Ignore());
 
             CreateMap<Desktop, DesktopModel>();
-            CreateMap<DesktopModel, Desktop>();
+            CreateMap<DesktopModel, Desktop>()
+                .ForMember(dest => dest.Orders, opt => opt.Ignore());
 
-            CreateMap<Order, OrderModel>();
-            CreateMap<OrderModel, Order>();
+            // One way only: an Order aggregate is read into a DTO, never built from one.
+            CreateMap<Order, OrderModel>()
+                .ForMember(dest => dest.CustomerName, opt => opt.MapFrom(src => src.Customer.Name))
+                .ForMember(dest => dest.Email, opt => opt.MapFrom(src => src.Customer.Email))
+                .ForMember(dest => dest.Number, opt => opt.MapFrom(src => src.Customer.Phone));
         }
     }
 }
