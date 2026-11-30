@@ -1,5 +1,5 @@
-using DataAccessLayer;
-using BusinessLayer;
+using TechShop.Infrastructure;
+using TechShop.Application;
 
 var builder = WebApplication.CreateBuilder(args);
 

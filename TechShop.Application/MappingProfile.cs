@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using TechShop.Domain.Entities;
 
-namespace BusinessLayer
+namespace TechShop.Application
 {
     public class MappingProfile : Profile
     {

@@ -1,6 +1,6 @@
 ﻿using Models;
 
-namespace BusinessLayer
+namespace TechShop.Application
 {
     public interface IProductService
     {

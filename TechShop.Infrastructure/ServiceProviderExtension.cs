@@ -1,9 +1,9 @@
-﻿using DataAccessLayer.Models;
+﻿using TechShop.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using TechShop.Domain.Repositories;
 
-namespace DataAccessLayer
+namespace TechShop.Infrastructure
 {
     public static class ServiceProviderExtension
     {

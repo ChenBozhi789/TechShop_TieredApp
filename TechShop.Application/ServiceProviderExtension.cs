@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
-namespace BusinessLayer
+namespace TechShop.Application
 {
     public static class ServiceProviderExtension
     {

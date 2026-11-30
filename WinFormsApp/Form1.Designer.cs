@@ -1,4 +1,4 @@
-﻿namespace DataAccessLayer.Models
+﻿namespace AdminApp
 {
     partial class Form1
     {

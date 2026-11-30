@@ -10,7 +10,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using TechShop.Domain.Services;
 
-namespace BusinessLayer
+namespace TechShop.Application
 {
     public class OrderService : IOrderService
     {

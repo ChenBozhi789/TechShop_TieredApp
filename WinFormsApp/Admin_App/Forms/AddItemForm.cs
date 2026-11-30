@@ -1,4 +1,4 @@
-﻿using BusinessLayer;
+﻿using TechShop.Application;
 using Models;
 using System;
 using System.Collections.Generic;
@@ -11,7 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace DataAccessLayer.Models.Admin_App.Forms
+namespace AdminApp.Forms
 {
     public partial class AddItemForm : Form
     {

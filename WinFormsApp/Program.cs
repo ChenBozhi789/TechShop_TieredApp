@@ -1,8 +1,9 @@
-using BusinessLayer;
-using DataAccessLayer.Models.Admin_App.Forms;
+using TechShop.Application;
+using TechShop.Infrastructure;
+using AdminApp.Forms;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace DataAccessLayer.Models
+namespace AdminApp
 {
     internal static class Program
     {

@@ -1,4 +1,4 @@
-﻿namespace DataAccessLayer.Models.Admin_App.Forms
+﻿namespace AdminApp.Forms
 {
     partial class AddItemForm
     {

@@ -7,10 +7,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using BusinessLayer;
+using TechShop.Application;
 using Models;
 
-namespace DataAccessLayer.Models.Admin_App.Forms
+namespace AdminApp.Forms
 {
     public partial class MainForm : Form
     {

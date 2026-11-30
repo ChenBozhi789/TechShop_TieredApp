@@ -1,4 +1,4 @@
-﻿using BusinessLayer;
+﻿using TechShop.Application;
 using Models;
 using System;
 using System.Collections.Generic;
@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Runtime.CompilerServices.RuntimeHelpers;
 
-namespace DataAccessLayer.Models.Admin_App.Forms
+namespace AdminApp.Forms
 {
     public partial class EditItemForm : Form
     {

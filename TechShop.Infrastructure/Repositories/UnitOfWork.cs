@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using TechShop.Domain.Repositories;
 
-namespace DataAccessLayer.Models
+namespace TechShop.Infrastructure.Repositories
 {
     public class UnitOfWork : IDisposable, IUnitOfWork
     {

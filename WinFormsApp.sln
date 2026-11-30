@@ -5,9 +5,9 @@ VisualStudioVersion = 17.0.32126.317
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AdminApp", "WinFormsApp\AdminApp.csproj", "{00613F8F-41F6-443F-8EDD-13A6E94A946B}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataAccessLayer", "DataAccessLayer\DataAccessLayer.csproj", "{4EA6F952-DB29-4E25-8779-BA8D61CB0693}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TechShop.Infrastructure", "TechShop.Infrastructure\TechShop.Infrastructure.csproj", "{4EA6F952-DB29-4E25-8779-BA8D61CB0693}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BusinessLayer", "BusinessLayer\BusinessLayer.csproj", "{AFA412F8-FB44-41B1-8FCE-70CDA2C2E19F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TechShop.Application", "TechShop.Application\TechShop.Application.csproj", "{AFA412F8-FB44-41B1-8FCE-70CDA2C2E19F}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Models", "Models\Models.csproj", "{20556DFA-265A-4AF9-8BB3-7232E92B1217}"
 EndProject

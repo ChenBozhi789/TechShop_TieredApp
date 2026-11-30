@@ -23,10 +23,10 @@ parts of the solution against SQL Server in Docker.
    ```bash
    dotnet tool restore
    ```
-5. **Create the database** (tables come from `DataAccessLayer/Migrations`):
+5. **Create the database** (tables come from `TechShop.Infrastructure/Migrations`):
    ```bash
    ConnectionStrings__Connection="Server=localhost,1433;Database=ComputerStoreDB;User Id=sa;Password=TechShop_Dev123!;TrustServerCertificate=True;" \
-     dotnet ef database update --project DataAccessLayer --startup-project RestApi
+     dotnet ef database update --project TechShop.Infrastructure --startup-project RestApi
    ```
 
 ## Running

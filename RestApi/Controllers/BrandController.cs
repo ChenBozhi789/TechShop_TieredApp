@@ -1,4 +1,4 @@
-﻿using BusinessLayer;
+﻿using TechShop.Application;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Models;

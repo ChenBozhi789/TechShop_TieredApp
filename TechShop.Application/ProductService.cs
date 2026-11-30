@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using TechShop.Domain.Services;
 
-namespace BusinessLayer
+namespace TechShop.Application
 {
     public class ProductService : IProductService
     {

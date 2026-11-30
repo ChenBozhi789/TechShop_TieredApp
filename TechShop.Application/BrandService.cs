@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BusinessLayer
+namespace TechShop.Application
 {
     public class BrandService : IBrandService
     {

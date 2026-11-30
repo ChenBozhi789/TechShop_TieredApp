@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using TechShop.Domain.Entities;
 using TechShop.Domain.Repositories;
 
-namespace DataAccessLayer.Models
+namespace TechShop.Infrastructure.Repositories
 {
     public class ProductRepository : Repository, IProductRepository
     {
