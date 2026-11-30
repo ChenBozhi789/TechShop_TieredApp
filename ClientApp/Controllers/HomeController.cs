@@ -1,10 +1,8 @@
-using BusinessLayer;
 using ClientApp.Models;
 using Microsoft.AspNetCore.Mvc;
 using Models;
 using System.Diagnostics;
 using RestApi.Client;
-using DataAccessLayer.Models;
 
 namespace ClientApp.Controllers
 {

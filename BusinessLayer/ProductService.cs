@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using TechShop.Domain.Entities;
 using TechShop.Domain.Repositories;
-using Microsoft.EntityFrameworkCore;
 using Models;
 using System;
 using System.Collections.Generic;

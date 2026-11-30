@@ -1,5 +1,3 @@
-using BusinessLayer;
-using DataAccessLayer;
 using Microsoft.Extensions.Options;
 using RestApi.Client;
 
