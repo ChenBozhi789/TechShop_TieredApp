@@ -1,5 +1,7 @@
 # Refactor guide: 3-tier → 4-layer DDD
 
+> **Status: done.** This refactoring is finished. `BusinessLayer` is now `TechShop.Application` and `DataAccessLayer` is now `TechShop.Infrastructure`. See [4_TIER_REFACTORING.md](4_TIER_REFACTORING.md) for the final design. The rest of this guide is kept as history.
+
 This guide turns TechShop's `BusinessLayer` into the four DDD layers:
 
 ```
