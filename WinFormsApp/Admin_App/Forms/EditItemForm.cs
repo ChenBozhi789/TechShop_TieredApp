@@ -17,10 +17,10 @@ namespace DataAccessLayer.Models.Admin_App.Forms
     {
         private int _productId;
         private ProductModel _currentProduct;
-        private readonly ProductService _productService;
-        private readonly BrandService _brandService;
+        private readonly IProductService _productService;
+        private readonly IBrandService _brandService;
 
-        public EditItemForm(int productId, ProductService productService, BrandService brandService)
+        public EditItemForm(int productId, IProductService productService, IBrandService brandService)
         {
             InitializeComponent();
             _productId = productId;

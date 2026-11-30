@@ -15,10 +15,10 @@ namespace DataAccessLayer.Models.Admin_App.Forms
 {
     public partial class AddItemForm : Form
     {
-        private readonly ProductService _productService;
-        private readonly BrandService _brandService;
+        private readonly IProductService _productService;
+        private readonly IBrandService _brandService;
 
-        public AddItemForm(ProductService productService, BrandService brandService)
+        public AddItemForm(IProductService productService, IBrandService brandService)
         {
             InitializeComponent();
 

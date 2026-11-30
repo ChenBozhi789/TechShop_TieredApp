@@ -1,32 +1,24 @@
 ﻿using DataAccessLayer.Models;
-using TechShop.Domain.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using TechShop.Domain.Repositories;
 
 namespace DataAccessLayer
 {
     public static class ServiceProviderExtension
     {
-        public static IServiceCollection RegisterRepositories(this IServiceCollection container)
+        // Registers everything the Infrastructure layer owns: the DbContext,
+        // the unit of work and the repositories behind the Domain interfaces.
+        public static IServiceCollection AddInfrastructure(this IServiceCollection services, string connectionString)
         {
-            container.AddScoped<IUnitOfWork, UnitOfWork>();
-            container.AddScoped<IBrandRepository, BrandRepository>();
-            container.AddScoped<IProductRepository, ProductRepository>();
-            container.AddScoped<IOrderRepository, OrderRepository>();
+            services.AddDbContext<ModelContext>(options => options.UseSqlServer(connectionString));
 
-            return container;
-        }
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<IBrandRepository, BrandRepository>();
+            services.AddScoped<IProductRepository, ProductRepository>();
+            services.AddScoped<IOrderRepository, OrderRepository>();
 
-        public static IServiceCollection RegisterDbContext(this IServiceCollection container, string connectionString)
-        {
-            container.AddDbContext<ModelContext>(options => options.UseSqlServer(connectionString));
-
-            return container;
+            return services;
         }
     }
 }

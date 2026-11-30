@@ -3,13 +3,12 @@ using BusinessLayer;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// AutoMapper registration
-builder.Services.AddAutoMapper(typeof(MappingProfile));
+// Composition root: wire each layer through its own registration method.
+var connectionString = builder.Configuration.GetConnectionString("Connection")
+    ?? throw new InvalidOperationException("Connection string 'Connection' is missing.");
 
-// Add services to the container.
-builder.Services.RegisterDbContext(builder.Configuration.GetConnectionString("Connection"));
-builder.Services.RegisterServices(); // Business Layer
-builder.Services.RegisterRepositories(); // Data Access Layer
+builder.Services.AddInfrastructure(connectionString); // Infrastructure
+builder.Services.AddApplication();                    // Application
 builder.Services.AddControllers().AddNewtonsoftJson(options =>
 {
     options.SerializerSettings.TypeNameHandling = Newtonsoft.Json.TypeNameHandling.Auto;

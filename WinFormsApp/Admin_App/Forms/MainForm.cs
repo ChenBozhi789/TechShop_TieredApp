@@ -7,42 +7,25 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using DataAccessLayer;
 using BusinessLayer;
 using Models;
-using Microsoft.EntityFrameworkCore;
-using AutoMapper;
 
 namespace DataAccessLayer.Models.Admin_App.Forms
 {
     public partial class MainForm : Form
     {
-        private ModelContext _context;
-        private UnitOfWork _unitOfWork;
-        private ProductService _productService;
-        private BrandService _brandService;
+        private readonly IProductService _productService;
+        private readonly IBrandService _brandService;
         private List<ProductModel> _allProducts;
         private ProductModel _currentProduct;
 
-        public MainForm()
+        // Services are injected by the composition root in Program.cs.
+        public MainForm(IProductService productService, IBrandService brandService)
         {
             InitializeComponent();
 
-            var options = new DbContextOptionsBuilder<ModelContext>()
-                .UseSqlServer("Server=(localdb)\\SDV701ComputerApp;Database=ComputerStoreDB;Trusted_Connection=True;")
-                .Options;
-
-            _context = new ModelContext(options);
-            _unitOfWork = new UnitOfWork(_context);
-
-            var mapperConfig = new MapperConfiguration(cfg =>
-            {
-                cfg.AddProfile<MappingProfile>();
-            });
-            IMapper mapper = mapperConfig.CreateMapper();
-
-            _productService = new ProductService(_unitOfWork, mapper);
-            _brandService = new BrandService(_unitOfWork, mapper);
+            _productService = productService;
+            _brandService = brandService;
         }
 
         private void MainForm_Load(object sender, EventArgs e)
