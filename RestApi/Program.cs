@@ -1,5 +1,6 @@
 using TechShop.Infrastructure;
 using TechShop.Application;
+using RestApi.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,7 +10,8 @@ var connectionString = builder.Configuration.GetConnectionString("Connection")
 
 builder.Services.AddInfrastructure(connectionString); // Infrastructure
 builder.Services.AddApplication();                    // Application
-builder.Services.AddControllers().AddNewtonsoftJson(options =>
+builder.Services.AddControllers(options => options.Filters.Add<DomainExceptionFilter>())
+    .AddNewtonsoftJson(options =>
 {
     options.SerializerSettings.TypeNameHandling = Newtonsoft.Json.TypeNameHandling.Auto;
     options.SerializerSettings.NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore;
